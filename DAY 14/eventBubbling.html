@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        .child{
+            background-color: aqua;
+            border: 2px solid blue;
+            cursor: pointer;
+            margin: 14px;
+            padding: 14px;
+        }
+        .childContainer{
+            background-color: blanchedalmond;
+            margin: 14px;
+            padding: 14px;
+        }
+        .container{
+            background-color: rgb(45, 225, 162);
+            margin: 14px;
+            padding: 14px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="childContainer">
+        <div class="child">I am Child. Please give me feeder!</div>
+      </section>
+    </div>
+    <script>
+      document.querySelector(".child").addEventListener("click", (e) => {
+        e.stopPropagation();
+        alert("I am Child");
+      });
+
+      document
+        .querySelector(".childContainer")
+        .addEventListener("click", () => {
+          alert("I am ChildContainer");
+        });
+
+      document.querySelector(".container").addEventListener("click", () => {
+        alert("I am Container");
+      });
+
+
+      // Intervals
+      function getRandomcolor(){
+        let val1 = Math.ceil(0 + Math.random() *255)
+        let val2 = Math.ceil(0 + Math.random() *255)
+        let val3 = Math.ceil(0 + Math.random() *255)
+        return `rgb(${val1},${val2},${val3}) `
+       }
+      // let a = setInterval(() => {
+      //   document.querySelector(".childContainer", ".container").style.backgroundColor = getRandomcolor();
+      // }, 1000);
+
+      // console.log(a)
+
+
+      
+      let a = setTimeout(() => {
+        document.querySelector(".childContainer", ".container").style.backgroundColor = getRandomcolor();
+      }, 3000);
+    </script>
+  </body>
+</html>

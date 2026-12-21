@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bussiness Name Generator</title>
+</head>
+<body>
+    <script>
+        let random = Math.random()
+        let First , Second , Third
+
+        if(random<0.33){
+            First = "Crazy"
+        }
+        else if(random<0.66 && random>=0.33){
+            First ="Amazing"
+        }
+        else{
+            First = "Fire"
+        }
+
+        random = Math.random()
+         if(random<0.33){
+            Second = "Engine"
+        }
+        else if(random<0.66 && random>=0.33){
+            Second ="Food"
+        }
+        else{
+            Second = "Garments"
+        }
+        
+        random = Math.random()
+         if(random<0.33){
+            Third = "Bros"
+        }
+        else if(random<0.66 && random>=0.33){
+            Third ="Limited"
+        }
+        else{
+            Third = "Hub"
+        }
+
+        console.log(`${First} ${Second} ${Third}`)
+    </script>
+</body>
+</html>
